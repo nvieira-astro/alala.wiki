@@ -94,16 +94,16 @@ This updates the raw data to point to these masks and creates a new directory, `
 
      >>> import alala
      >>>
-     >>> # the first object 
+     >>> # the entire 4-detector mosaic
      >>> rawdata = alala.RawData("/data/myWIRCam")
      >>> exten = raw.locate_WCS(303.5, 15.6)
      >>> rawdata.write_extension(exten) # let's say exten is 3
      >>>
-     >>> # second object
-     >>> newrawdata = alala.RawData("/data/myWIRCam/det3_WIRCam_20181106") # second object
+     >>> # only one of the detectors
+     >>> newrawdata = alala.RawData("/data/myWIRCam/det3_WIRCam_20181106") 
      >>> newrawdata.divide_WIRCam()
      >>>
-     >>> # final object 
+     >>> # divided cubes
      >>> finalrawdata = alala.RawData("/data/myWIRCam/divided_det3_WIRCam_20181106", qso_grade_limit=2)
      >>> finalrawdata.make_badpix_masks()
 
@@ -139,16 +139,16 @@ And, again, the stack will first be produced if it does not already exist. A con
 
      >>> import alala
      >>>
-     >>> # the first object 
+     >>> # the entire 4-detector mosaic
      >>> rawdata = alala.RawData("/data/myWIRCam")
      >>> exten = raw.locate_WCS(303.5, 15.6)
      >>> rawdata.write_extension(exten) # let's say exten is 3
      >>>
-     >>> # second object
-     >>> newrawdata = alala.RawData("/data/myWIRCam/det3_WIRCam_20181106") # second object
+     >>> # only one of the detectors
+     >>> newrawdata = alala.RawData("/data/myWIRCam/det3_WIRCam_20181106") 
      >>> newrawdata.divide_WIRCam()
      >>>
-     >>> # final object 
+     >>> # divided cubes
      >>> finalrawdata = alala.RawData("/data/myWIRCam/divided_det3_WIRCam_20181106", qso_grade_limit=2)
      >>> finalrawdata.make_badpix_masks()
      >>>
@@ -156,4 +156,4 @@ And, again, the stack will first be produced if it does not already exist. A con
      >>> j = alala.Stack("/data/myWIRCam/divided_det3_WIRCam_20181106", 
                          "/exports/myWIRCam/working_dir", qso_grade_limit=2)
 
-### Performing astrometry, photometry 
+## Performing astrometry, photometry 
