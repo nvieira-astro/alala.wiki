@@ -124,7 +124,22 @@ The last step we have to take before stacking is to make a bad pixel mask of eac
 
      >>> finalrawdata.make_badpix_masks()
 
-This updates the raw data to point to these masks and creates a new directory, `/data/myWIRCam/badpixels_divided_det3_WIRCam_20181106`, to store the masks. With these steps complete, we can now make a stack. Note that the above steps **do not** need to be redone unless any of the directories are deleted. 
+This updates the raw data to point to these masks and creates a new directory, `/data/myWIRCam/badpixels_divided_det3_WIRCam_20181106`, to store the masks. With these steps complete, we can now make a stack. Note that the above steps **do not** need to be redone unless any of the directories are deleted. A condensed example of all the above follows. 
+
+     >>> import alala
+     >>>
+     >>> # the first object 
+     >>> raw = alala.RawData("/data/myWIRCam")
+     >>> exten = raw.locate_WCS(303.5, 15.6)
+     >>> raw.write_extension(exten) # let's say exten is 3
+     >>>
+     >>> # second object
+     >>> raw_det3 = alala.RawData("/data/myWIRCam/det3_WIRCam_20181106") # second object
+     >>> raw_det3.divide_WIRCam()
+     >>>
+     >>> # final object 
+     >>> raw_det3_div = alala.RawData("/data/myWIRCam/divided_det3_WIRCam_20181106", qso_grade_limit=2)
+     >>> raw_det3_div.make_badpix_masks()
 
 ## Stack
 
