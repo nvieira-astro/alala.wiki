@@ -124,9 +124,29 @@ The last step we have to take before stacking is to make a bad pixel mask of eac
 
      >>> finalrawdata.make_badpix_masks()
 
-This updates the raw data to point to these masks and creates a new directory, `/data/myWIRCam/badpixels_divided_det3_WIRCam_20181106`, to store the masks. With these steps complete, we can now make a stack. 
+This updates the raw data to point to these masks and creates a new directory, `/data/myWIRCam/badpixels_divided_det3_WIRCam_20181106`, to store the masks. With these steps complete, we can now make a stack. Note that the above steps **do not** need to be redone unless any of the directories are deleted. 
 
 ## Stack
+
+We need to tell the object where to put stacks. We can do this via:
+
+     >>> working_dir = "/exports/myWIRCam/workdir"
+     >>> finarawdata.set_stackdir(working_dir)
+
+Alternatively, we can do this right away when initializing the object: 
+
+     >>> working_dir = "/exports/myWIRCam/workdir"
+     >>> finalrawdata = alala.RawData(finaldatadir, stack_directory=working_dir)
+
+Stacking is now a one-liner. If we have data in all four Y, J, H and Ks filters:
+
+     >>> finalrawdata.make_stacks()
+
+Will copy all raw data to the stack directory, save lists of the files in each filter in text files, initiate IRAF via the script `stack.py`, and produce stacks for each filter. These files will all have the form `H_stack_20181106.fits`, where the "H" and "20181106" are the filter and date, respectively. If we only care about one or more of the filters, e.g. J and H, 
+
+     >>> finalrawdata.make_stacks("J", "H")
+
+Will produce only those we care about. **Note:** IRAF has a limit on the number of files it can stack, and may crash if you try and stack too many images at once. If this is the case, consider stacking in batches and then stacking those stacks. To
 
 
 
