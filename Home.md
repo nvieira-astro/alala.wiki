@@ -44,7 +44,7 @@ Images from WIRCam arrive largely de-trended via CFHT's pipeline 'I'iwi. WIRCam 
 
 Importantly, the convention for WIRCam is to treat each of these 4 detectors separately. This means that the same star, observed on different detectors, can have a widely varying flux. For this reason, it's important to decide which detector you want to work with. 
 
-Let's say you've put your data in some directory `/data/WIRCam/` and intend to put your stacked, calibrated images in some directory `/exports/WIRCam/workdir/`. Let's initialize a `RawData` object:
+Let's say you've put your data in some directory `/data/myWIRCam/`. Let's initialize a `RawData` object:
 
      >>> import alala 
      >>> datadir = "/data/myWIRCam/" 
@@ -189,6 +189,8 @@ And, again, the stack will first be produced if it does not already exist. A con
      >>> # let's say we only care about the J band 
      >>> j = alala.Stack("/data/myWIRCam/divided_det3_WIRCam_20181106", 
                          "/exports/myWIRCam/working_dir", qso_grade_limit=2)
+
+### Performing astrometry, photometry 
 
 
 
