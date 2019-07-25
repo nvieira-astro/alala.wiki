@@ -1,5 +1,9 @@
 Welcome to the alala wiki!
 
+# Pages
+* [alala how-to](https://github.com/nvieira-mcgill/alala/wiki/alala)
+* [lightcurve how-to](https://github.com/nvieira-mcgill/alala/wiki/lightcurve)
+
 # Installing the required dependencies
 
 `alala.py` and `stack.py` were optimized for use on the `irulan` server of McGill University. Using this software is much easier if you have access to this server or some other, but installation instructions are given for those who do not. If you do have access to this server, you should still read the instructions below so that your dependencies are placed in the right location.
@@ -31,7 +35,3 @@ To match your home directory and user id.
 ### astropy, astroquery, photutils 
 
 Installing these is straightforward with `conda`, `pip`, etc. and you likely already have at least `astropy` on your own machine/on whichever server you're accessing. 
-
-# Pages
-* [alala how-to](https://github.com/nvieira-mcgill/alala/wiki/alala)
-* [lightcurve how-to](https://github.com/nvieira-mcgill/alala/wiki/lightcurve)
