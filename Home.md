@@ -57,11 +57,23 @@ This will examine all of the data in your `datadir` and store it in attributes o
 If you want to see the date(s) spanned by data: 
 
      >>> rawdata.date
-     '20191106'
+     '20181106'
 
-If your data spans multiple dates, this will output `'multidate'`, in which case the attribute `rawdata.dates` will contain a list of these dates in chronological order and the attribute `rawdata.dates_dict` will contain these dates, and their corresponding files, in a dictionary. If you want to examine a header in, say, the 2nd extension of these multiextension fits files:
+If your data spans multiple dates, this will output `'multidate'`, in which case the attribute `rawdata.dates` will contain a list of these dates in chronological order and the attribute `rawdata.dates_dict` will contain these dates, and their corresponding files, in a dictionary. If you want to examine one or more headers in, say, the 2nd extension of these multiextension fits files:
 
      >>> ext_of_interest = 2
-     >>> rawdata.print_headers(ext_of_interest, 
+     >>> rawdata.print_headers(ext_of_interest, "FILTER", "EXPTIME")
+     FILE            FILTER          EXPTIME
+     Y_file1.fits.fz Y               30.0
+     Y_file2.fits.fz Y               30.0
+     J_file1.fits.fz J               15.0
+     J_file1.fits.fz J               15.0
+     # and many more 
 
-## lightcurve 
+To decide which detector you want to use, if you know the RA and Dec of the source you care about: 
+
+     >>> ra = 303.8325417
+     >>> dec = 15.5173611
+     >>> rawdata.locate_WCS(ra, dec)
+
+Will examine 
