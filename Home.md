@@ -32,7 +32,7 @@ To match your home directory and user id.
 
 Installing these is straightforward with `conda`, `pip`, etc. and you likely already have at least `astropy` on your own machine/on whichever server you're accessing. 
 
-## alala
+# alala
 
 This script is object-oriented and contains two classes: the `RawData` class and its subclass the `Stack`. Here, we will work through an example using WIRCam data. 
 
