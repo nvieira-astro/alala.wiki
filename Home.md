@@ -33,4 +33,5 @@ To match your home directory and user id.
 Installing these is straightforward with `conda`, `pip`, etc. and you likely already have at least `astropy` on your own machine/on whichever server you're accessing. 
 
 # Pages
-* [alala how-to](https://github.com/nvieira-mcgill/alala/wiki/alala-how-to)
+* [alala how-to](https://github.com/nvieira-mcgill/alala/wiki/alala)
+* [lightcurve how-to](https://github.com/nvieira-mcgill/alala/wiki/lightcurve)
