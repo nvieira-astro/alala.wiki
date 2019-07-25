@@ -36,6 +36,8 @@ Installing these is straightforward with `conda`, `pip`, etc. and you likely alr
 
 This script is object-oriented and contains two classes: the `RawData` class and its subclass the `Stack`. Here, we will work through an example using WIRCam data. 
 
+## RawData
+
 Images from WIRCam arrive largely de-trended via CFHT's pipeline 'I'iwi. WIRCam is an array of 4 detectors, each approximately 10' (arcmin) x 10'.  Every file from WIRCam will be a multi-extension fits file, with one extension for each detector. These extensions are usually cubes themselves. The correspondence between the detectors and extensions is:
 
 ![](https://github.com/nvieira-mcgill/alala/blob/master/images/wircam_detectors.png?raw=true)
@@ -45,14 +47,18 @@ Importantly, the convention for WIRCam is to treat each of these 4 detectors sep
 Let's say you've put your data in some directory `/data/WIRCam/` and intend to put your stacked, calibrated images in some directory `/exports/WIRCam/workdir/`. Let's initialize a `RawData` object:
 
      >>> import alala 
-     >>> datadir = "/data/WIRCam/"
-     >>> stackdir = "/exports/WIRCam/workdir/" # this is not important for the time being 
-     >>> rawdata = alala.RawData(datadir, stackdir)
+     >>> datadir = "/data/myWIRCam/" 
+     >>> rawdata = alala.RawData(datadir)
 
 This will examine all of the data in your `datadir` and store it in attributes of the object based on filter and dates. The filters typically in use are Y, J, H, Ks. If you want to see all the files in the Y filter, in order of acquisition time:
 
      >>> rawdata.Y
      'Y_file1.fits.fz', 'Y_file2.fits.fz' # and many more, probably
+
+If you want to see the filters spanned by the data:
+
+     >>> rawdata.filters
+     ['Y', 'J', 'H']
 
 If you want to see the date(s) spanned by data: 
 
@@ -76,4 +82,52 @@ To decide which detector you want to use, if you know the RA and Dec of the sour
      >>> dec = 15.5173611
      >>> rawdata.locate_WCS(ra, dec)
 
-Will examine 
+Will examine the **first** file in `datadir` and tell you which extension contains these coordinates. Now, let's say your data is in the 3rd extension. Doing the following:
+
+     >>> rawdata.write_extension(3)
+
+Will write the 3rd extension of all files in `datadir`, which we said was `/data/myWIRCam/`, to a new directory 
+`/data/myWIRCam/det3_WIRCam_20181106`. We can then make another object:
+
+     >>> newdatadir = "/data/myWIRCam/det3_WIRCam_20181106"
+     >>> newrawdata = alala.RawData(newdatadir)
+
+Importantly, MegaCam data is typically **not** a datacube. To allow the pipeline to smoothly handle both WIRCam and MegaCam data, we take each datacube in our new data object and divide them into separate files: 
+
+    >>> newrawdata.divide_WIRCam()
+
+If each of the files in `newdatadir` was a cube of 2 images, this effectively just doubles the number of files. The new files will be located in `/data/myWIRCam/divided_det3_WIRCam_20181106`. We again make a new object: 
+
+     >>> finaldatadir = "/data/myWIRCam/divided_det3_WIRCam_20181106"
+     >>> finalrawdata = alala.RawData(finaldatadir)
+
+We can use several diagnostics to test the quality of these images and decide if any of the raw data should be discarded. These include: 
+
+     >>> finalrawdata.value_at(ra, dec) # get the flux at this RA, Dec for all raw data
+     >>> finalrawdata.background() # naively estimate background as median of the whole image for all raw data
+
+We can also examine the radial PSF for a given RA, Dec. **This method is more involved and requires that you first refine the astrometry of all the raw data. It is not very useful at the moment, so feel free to skip this next snippet.** To do so: 
+
+     >>> finalrawdata.solve_all() # solve all of the data -- this takes fairly long 
+     >>> solved_finalrawdata = alala.RawData("solved"+finaldatadir, stackdir) # new object
+     >>> solved_finalrawdata.radial_PSFs(ra, dec)
+
+This will save plots of the radial PSFs to a new directory for all of the raw data.
+
+**Important:** if you don't want to diagnose the images yourself, you can provide an additional argument when initializing the `RawData` object to ignore data of poor quality:
+
+     >>> finalrawdata = alala.RawData(finaldatadir, qso_grade_limit=2)
+
+The queue service observer (QSO) grade is a grade provided by the QSO which rates the image quality at the time of acquisition, where 1=Good and 5=Unusable. A QSO grade of 1 or 2 is good, but feel free to lower the quality to 3 or even 4 if you don't have much data to work with. **The default value is 4**, so that no data is excluded, but it is strongly recommended to apply a more strict limit if possible.
+
+The last step we have to take before stacking is to make a bad pixel mask of each of the images. CFHT helpfully flags bad pixels with a value of 0 for us. This is done with:
+
+     >>> finalrawdata.make_badpix_masks()
+
+This updates the raw data to point to these masks and creates a new directory, `/data/myWIRCam/badpixels_divided_det3_WIRCam_20181106`, to store the masks. With these steps complete, we can now make a stack. 
+
+## Stack
+
+
+
+
