@@ -2,7 +2,6 @@ Welcome to the alala wiki!
 
 # Pages
 * [alala how-to](https://github.com/nvieira-mcgill/alala/wiki/alala)
-* [lightcurve how-to](https://github.com/nvieira-mcgill/alala/wiki/lightcurve)
 
 # Installing the required dependencies
 
