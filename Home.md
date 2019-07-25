@@ -2,7 +2,7 @@ Welcome to the alala wiki!
 
 ## Installing the required modules 
 
-`alala.py` and `stack.py` were optimized for use on the `irulan` server of McGill University. This server already contained all of the required modules, except for astrometry.net, which we installed. Using this software is much easier if you have access to this server or some other, but installation instructions are given for those who do not. If you do have access to this server, you should still read the instructions below so that your dependencies are placed in the right location.
+`alala.py` and `stack.py` were optimized for use on the `irulan` server of McGill University. Using this software is much easier if you have access to this server or some other, but installation instructions are given for those who do not. If you do have access to this server, you should still read the instructions below so that your dependencies are placed in the right location.
 
 `lightcurve.py`, conversely, can be used on any machine that has `astropy` (which comes with most scientific python installations, such as anaconda).  
 
