@@ -129,24 +129,24 @@ This updates the raw data to point to these masks and creates a new directory, `
      >>> import alala
      >>>
      >>> # the first object 
-     >>> raw = alala.RawData("/data/myWIRCam")
+     >>> rawdata = alala.RawData("/data/myWIRCam")
      >>> exten = raw.locate_WCS(303.5, 15.6)
-     >>> raw.write_extension(exten) # let's say exten is 3
+     >>> rawdata.write_extension(exten) # let's say exten is 3
      >>>
      >>> # second object
-     >>> raw_det3 = alala.RawData("/data/myWIRCam/det3_WIRCam_20181106") # second object
-     >>> raw_det3.divide_WIRCam()
+     >>> newrawdata = alala.RawData("/data/myWIRCam/det3_WIRCam_20181106") # second object
+     >>> newrawdata.divide_WIRCam()
      >>>
      >>> # final object 
-     >>> raw_det3_div = alala.RawData("/data/myWIRCam/divided_det3_WIRCam_20181106", qso_grade_limit=2)
-     >>> raw_det3_div.make_badpix_masks()
+     >>> finalrawdata = alala.RawData("/data/myWIRCam/divided_det3_WIRCam_20181106", qso_grade_limit=2)
+     >>> finalrawdata.make_badpix_masks()
 
 ## Stack
 
 We need to tell the object where to put stacks. We can do this via:
 
-     >>> working_dir = "/exports/myWIRCam/workdir"
-     >>> finarawdata.set_stackdir(working_dir)
+     >>> workingdir = "/exports/myWIRCam/workdir"
+     >>> finarawdata.set_stackdir(workingdir)
 
 Alternatively, we can do this right away when initializing the object: 
 
@@ -161,7 +161,38 @@ Will copy all raw data to the stack directory, save lists of the files in each f
 
      >>> finalrawdata.make_stacks("J", "H")
 
-Will produce only those we care about. **Note:** IRAF has a limit on the number of files it can stack, and may crash if you try and stack too many images at once. If this is the case, consider stacking in batches and then stacking those stacks. To
+Will produce only those we care about. **Note:** IRAF has a limit on the number of files it can stack, and may crash if you try and stack too many images at once. If this is the case, consider stacking in batches and then stacking those stacks. To now extract the `Stack` object:
+
+     >>> j = finalrawdata.extract_stack("J")
+
+Note that, if you try to extract a stack before it has been made, the stack will automatically be produced. A stack object can also be initialized directly:
+
+     >>> j = alala.Stack(finaldatadir, workingdir, filt="J")
+
+And, again, the stack will first be produced if it does not already exist. A condensed example of the process from raw data to stack follows: 
+
+     >>> import alala
+     >>>
+     >>> # the first object 
+     >>> rawdata = alala.RawData("/data/myWIRCam")
+     >>> exten = raw.locate_WCS(303.5, 15.6)
+     >>> rawdata.write_extension(exten) # let's say exten is 3
+     >>>
+     >>> # second object
+     >>> newrawdata = alala.RawData("/data/myWIRCam/det3_WIRCam_20181106") # second object
+     >>> newrawdata.divide_WIRCam()
+     >>>
+     >>> # final object 
+     >>> finalrawdata = alala.RawData("/data/myWIRCam/divided_det3_WIRCam_20181106", qso_grade_limit=2)
+     >>> finalrawdata.make_badpix_masks()
+     >>>
+     >>> # let's say we only care about the J band 
+     >>> j = alala.Stack("/data/myWIRCam/divided_det3_WIRCam_20181106", 
+                         "/exports/myWIRCam/working_dir", qso_grade_limit=2)
+
+
+
+     
 
 
 
