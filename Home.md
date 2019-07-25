@@ -1,6 +1,6 @@
 Welcome to the alala wiki!
 
-## Installing the required modules 
+## Installing the required dependencies
 
 `alala.py` and `stack.py` were optimized for use on the `irulan` server of McGill University. Using this software is much easier if you have access to this server or some other, but installation instructions are given for those who do not. If you do have access to this server, you should still read the instructions below so that your dependencies are placed in the right location.
 
