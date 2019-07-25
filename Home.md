@@ -10,7 +10,7 @@ Welcome to the alala wiki!
 
 Follow the instructions for installation given [here.](http://astrometry.net/doc/readme.html#installing) **Make sure to use the bleeding edge version from github**, as older versions of astrometry impose a limit on the number of sources that can be detected in an image, and this poses problems for the typically very dense images taken by WIRCam/MegaCam. 
 
-If you are on `irulan`, add the following to your .bashrc: 
+If you are on `irulan`, you only need to add the following to your .bashrc: 
 
      export PATH="/sbin/:$PATH"
      export PATH="/data/irulan/astrometry:$PATH"
